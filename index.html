@@ -444,6 +444,28 @@
   .sched-note { margin: 1rem 0 3.5rem; color: var(--gray-600); }
   .sched-note a { font-weight: 600; white-space: nowrap; }
   @media (max-width: 640px) { .sched-row { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; } }
+  /* Weekly schedule inside the home page verse section: beside the verse on computers, under it on phones */
+  .photo-break::before { background: rgba(11, 21, 51, 0.72); }
+  .home-sched h2 { font-size: 1.7rem; margin: 0 0 0.9rem; color: #fff; }
+  .home-sched .sched { border-top-color: #fff; }
+  .home-sched .sched-row { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 0; gap: 0.5rem; border-bottom-color: rgba(255, 255, 255, 0.28); }
+  .home-sched .sched-when { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.75rem; }
+  .home-sched .sched-when b { font-size: 1.4rem; color: #fff; }
+  .home-sched .sched-when span { margin: 0; color: #fff; }
+  .home-sched .sched-row h3 { font-size: 1.15rem; line-height: 1.2; color: #fff; }
+  .home-sched .sched-row p { color: #dfe5f3; }
+  .home-sched .sched-row .type { color: #b9c8ff; }
+  .home-sched .sched-note { margin: 1rem 0 0; color: #dfe5f3; font-size: 0.95rem; }
+  @media (min-width: 901px) {
+    .photo-break { padding: 5.5rem 0; }
+    /* wider than the rest of the page, so the verse and dates sit close to the sides (4rem keeps clear of the pause button) */
+    .photo-break > .wrap { max-width: none; padding: 0 4rem; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(3rem, 5vw, 6rem); align-items: center; }
+    .photo-break .verse { font-size: clamp(2.4rem, 4.3vw, 4.6rem); }
+  }
+  @media (max-width: 900px) {
+    .photo-break { padding: 3.5rem 0 3rem; min-height: 0; }
+    .home-sched { margin-top: 2.5rem; }
+  }
   .no-events { background: var(--gray-100); border-radius: 20px; padding: 2.25rem; border-left: 6px solid var(--blue); }
   .no-events h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
   .no-events p { color: var(--gray-600); margin: 0 0 1.25rem; max-width: 40em; }
@@ -478,7 +500,7 @@
   .give-info h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); color: var(--blue); margin-bottom: 1rem; }
   .give-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--blue); }
   .give-list li { display: flex; align-items: baseline; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .give-list b { font-family: "Bricolage Grotesque", sans-serif; font-size: 2.2rem; line-height: 1; color: var(--blue); min-width: 4.2ch; font-variant-numeric: tabular-nums; }
+  .give-list b { font-family: "Bricolage Grotesque", sans-serif; font-size: 2.2rem; line-height: 1; color: var(--blue); min-width: 5ch; font-variant-numeric: tabular-nums; }
   .give-list span { color: var(--gray-600); }
   .give-list .give-item { align-items: center; }
   .give-list .give-item span { color: var(--ink); font-weight: 600; }
@@ -596,7 +618,6 @@
           <p class="hero-verse">“And my speech and my preaching was not with enticing words of man’s wisdom, but in demonstration of the Spirit and of power: That your faith should not stand in the wisdom of men, but in the power of God.”<span class="hero-ref">1 Corinthians 2:4–5</span></p>
           <div class="hero-actions">
             <a class="btn" href="#booking">Book Luigi</a>
-            <a class="btn ghost" href="#events">See upcoming events</a>
           </div>
         </div>
       </div>
@@ -642,8 +663,12 @@
     </div></div>
     <div class="window photo-break">
       <div class="wrap reveal">
-        <p class="verse">“And ye shall know the truth, and the truth shall make you free.”</p>
-        <p class="ref">John 8:32</p>
+        <div>
+          <p class="verse">“And ye shall know the truth, and the truth shall make you free.”</p>
+          <p class="ref">John 8:32</p>
+        </div>
+        <!-- The weekly schedule from the Upcoming events page is copied in here automatically -->
+        <div class="home-sched" id="home-sched"><h2>Every week</h2></div>
       </div>
     </div>
   </section>
@@ -812,7 +837,7 @@
         <li class="sched-row">
           <div class="sched-when"><b>Mondays</b><span>8:00 am to 10:00 am</span></div>
           <div>
-            <p class="type">Prison ministry</p>
+            <p class="type">Ministering to the incarcerated</p>
             <h3>Northeast Ohio Correctional Center (CoreCivic NEOCC)</h3>
             <p>2240 Hubbard Road, Youngstown, OH 44505</p>
           </div>
@@ -820,7 +845,7 @@
         <li class="sched-row">
           <div class="sched-when"><b>Mondays</b><span>6:00 pm to 8:00 pm</span></div>
           <div>
-            <p class="type">Prison ministry</p>
+            <p class="type">Ministering to the incarcerated</p>
             <h3>State Correctional Institution Mercer</h3>
             <p>801 Butler Pike, Mercer, PA 16137</p>
           </div>
@@ -828,7 +853,7 @@
         <li class="sched-row">
           <div class="sched-when"><b>Tuesdays</b><span>5:00 pm to 6:00 pm</span></div>
           <div>
-            <p class="type">Jail ministry</p>
+            <p class="type">Ministering to the incarcerated</p>
             <h3>Lawrence County Jail</h3>
             <p>111 S. Milton Street, New Castle, PA 16101</p>
           </div>
@@ -836,7 +861,7 @@
         <li class="sched-row">
           <div class="sched-when"><b>Fridays</b><span>5:00 pm to 6:00 pm</span></div>
           <div>
-            <p class="type">Jail ministry</p>
+            <p class="type">Ministering to the incarcerated</p>
             <h3>Lawrence County Jail</h3>
             <p>111 S. Milton Street, New Castle, PA 16101</p>
           </div>
@@ -844,7 +869,7 @@
         <li class="sched-row">
           <div class="sched-when"><b>Saturdays</b><span>4:00 pm to 6:00 pm</span></div>
           <div>
-            <p class="type">Homeless shelter ministry</p>
+            <p class="type">Providing food and ministering to the homeless</p>
             <h3>Light of Life Rescue Mission</h3>
             <p>234 Voeghtly Street, Pittsburgh, PA 15212</p>
           </div>
@@ -964,11 +989,11 @@
         <ul class="give-list">
           <li class="give-item"><b class="give-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v6M9 8.5h6"/></svg></b><span>Bibles for inmates</span></li>
           <li class="give-item"><b class="give-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v6M9 8.5h6"/></svg></b><span>Bibles for those in need</span></li>
-          <li><b data-count="2074">2,074</b><span>Meals served to people in need</span></li>
-          <li><b data-count="156">156</b><span>Salvations</span></li>
-          <li><b data-count="22">22</b><span>Feeding events</span></li>
+          <li><b data-count="2074" data-suffix="+">2,074+</b><span>Meals served to people in need</span></li>
+          <li><b data-count="191">191</b><span>Salvations</span></li>
+          <li><b data-count="31">31</b><span>Feeding events</span></li>
         </ul>
-        <p class="give-note">Impact to date, as of August 4, 2026</p>
+        <p class="give-note">Impact to date, as of November 6, 2026</p>
       </div>
     </div></div>
 
@@ -1208,6 +1233,14 @@
       update();
     });
     update();
+  }
+
+  // Copy the weekly schedule into the home page, so there is one list to keep up to date
+  {
+    const slot = document.getElementById("home-sched");
+    document.querySelectorAll("#view-events .sched, #view-events .sched-note").forEach(el => {
+      const c = el.cloneNode(true); c.classList.remove("reveal"); slot.append(c);
+    });
   }
 
   // Scroll reveal
